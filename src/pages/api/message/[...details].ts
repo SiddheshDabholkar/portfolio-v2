@@ -5,7 +5,7 @@ import { sse } from "@/utils/sse";
 import { supabase } from "@/utils/supabase";
 import type { NextApiRequest, NextApiResponse } from "next";
 import Groq from "groq-sdk";
-import { GROQ_API_KEY } from "@/constant/envs";
+import { GROQ_API_KEY, GROQ_MODEL } from "@/constant/envs";
 
 const groq = new Groq({ apiKey: GROQ_API_KEY });
 
@@ -111,7 +111,7 @@ export default async function handler(
           content: question,
         },
       ],
-      model: "llama-3.1-8b-instant",
+      model: GROQ_MODEL,
       temperature: 0.7,
       max_tokens: 1024,
       stream: true,
